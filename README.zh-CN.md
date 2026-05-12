@@ -2,6 +2,8 @@
 
 这是一个可复用的 Codex skill 项目，用来制作带本地 Qwen TTS 配音的 Remotion 视频，支持英文和中文。
 
+[English README](./README.md)
+
 安装到 Codex 后，skill 调用名保持为：
 
 - `$remotion-video-builder`
@@ -36,7 +38,7 @@
 ### 方式 A：使用安装脚本
 
 ```bash
-cd "/Users/yaochang/Documents/Codex/projects/Remotion Video Builder with QWEN Audio"
+cd "/path/to/your/projects/remotion-video-builder-with-qwen-audio"
 ./scripts/install_to_codex.sh
 ```
 
@@ -49,16 +51,17 @@ cd "/Users/yaochang/Documents/Codex/projects/Remotion Video Builder with QWEN Au
 ### 方式 B：手动复制
 
 ```bash
+PROJECT_DIR="/path/to/your/projects/remotion-video-builder-with-qwen-audio"
 rm -rf ~/.codex/skills/remotion-video-builder
 mkdir -p ~/.codex/skills
 mkdir -p ~/.codex/skills/remotion-video-builder
-cp "/Users/yaochang/Documents/Codex/projects/Remotion Video Builder with QWEN Audio/SKILL.md" \
+cp "$PROJECT_DIR/SKILL.md" \
   ~/.codex/skills/remotion-video-builder/
-cp -R "/Users/yaochang/Documents/Codex/projects/Remotion Video Builder with QWEN Audio/agents" \
+cp -R "$PROJECT_DIR/agents" \
   ~/.codex/skills/remotion-video-builder/
-cp -R "/Users/yaochang/Documents/Codex/projects/Remotion Video Builder with QWEN Audio/references" \
+cp -R "$PROJECT_DIR/references" \
   ~/.codex/skills/remotion-video-builder/
-cp -R "/Users/yaochang/Documents/Codex/projects/Remotion Video Builder with QWEN Audio/scripts" \
+cp -R "$PROJECT_DIR/scripts" \
   ~/.codex/skills/remotion-video-builder/
 ```
 
@@ -75,7 +78,7 @@ $remotion-video-builder 帮我做一个 60 秒英文 Remotion 视频，介绍我
 ### 推荐安装方式
 
 ```bash
-cd /Users/yaochang/Documents/Codex/projects
+cd /path/to/your/projects
 git clone https://github.com/QwenLM/Qwen3-TTS.git
 cd Qwen3-TTS
 python3.12 -m venv .venv312
@@ -109,7 +112,7 @@ huggingface-cli download Qwen/Qwen3-TTS-12Hz-0.6B-CustomVoice \
 在 Qwen 项目目录里运行：
 
 ```bash
-cd /Users/yaochang/Documents/Codex/projects/Qwen3-TTS
+cd /path/to/your/projects/Qwen3-TTS
 . .venv312/bin/activate
 python - <<'PY'
 import torch
@@ -132,7 +135,7 @@ PY
 可以先用脚手架脚本生成一个可编辑的规格目录：
 
 ```bash
-python3 "/Users/yaochang/Documents/Codex/projects/Remotion Video Builder with QWEN Audio/scripts/scaffold_video_job.py" \
+python3 "/path/to/your/projects/remotion-video-builder-with-qwen-audio/scripts/scaffold_video_job.py" \
   --output /absolute/path/to/spec-folder \
   --language zh \
   --title "我的视频标题" \
@@ -175,9 +178,6 @@ $remotion-video-builder make a bilingual developer video for GitHub, use Aiden f
 
 用户可以覆盖默认声线；如果视频里有多个角色，也可以为不同角色分配不同声线。
 
-## 作者信息
+## 许可证
 
-- 作者：`JohnYao007`
-- 机构：`Vue Tech Pte. Ltd.`
-- 地区：`Singapore`
-- 许可证：`Apache-2.0`
+本项目使用 `Apache-2.0` 许可证。详见 [LICENSE](./LICENSE)。

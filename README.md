@@ -2,6 +2,8 @@
 
 A reusable Codex skill project for building polished Remotion videos in English or Chinese with local Qwen TTS audio.
 
+[中文说明](./README.zh-CN.md)
+
 The installed skill name stays:
 
 - `$remotion-video-builder`
@@ -36,7 +38,7 @@ This project is topic-agnostic. It does not force a content niche, style, or vid
 ### Option A: Use the install script
 
 ```bash
-cd "/Users/yaochang/Documents/Codex/projects/Remotion Video Builder with QWEN Audio"
+cd "/path/to/your/projects/remotion-video-builder-with-qwen-audio"
 ./scripts/install_to_codex.sh
 ```
 
@@ -49,16 +51,17 @@ This installs the project into:
 ### Option B: Copy manually
 
 ```bash
+PROJECT_DIR="/path/to/your/projects/remotion-video-builder-with-qwen-audio"
 rm -rf ~/.codex/skills/remotion-video-builder
 mkdir -p ~/.codex/skills
 mkdir -p ~/.codex/skills/remotion-video-builder
-cp "/Users/yaochang/Documents/Codex/projects/Remotion Video Builder with QWEN Audio/SKILL.md" \
+cp "$PROJECT_DIR/SKILL.md" \
   ~/.codex/skills/remotion-video-builder/
-cp -R "/Users/yaochang/Documents/Codex/projects/Remotion Video Builder with QWEN Audio/agents" \
+cp -R "$PROJECT_DIR/agents" \
   ~/.codex/skills/remotion-video-builder/
-cp -R "/Users/yaochang/Documents/Codex/projects/Remotion Video Builder with QWEN Audio/references" \
+cp -R "$PROJECT_DIR/references" \
   ~/.codex/skills/remotion-video-builder/
-cp -R "/Users/yaochang/Documents/Codex/projects/Remotion Video Builder with QWEN Audio/scripts" \
+cp -R "$PROJECT_DIR/scripts" \
   ~/.codex/skills/remotion-video-builder/
 ```
 
@@ -75,7 +78,7 @@ This skill expects a local Qwen TTS setup when you want local narration generati
 ### Recommended local setup
 
 ```bash
-cd /Users/yaochang/Documents/Codex/projects
+cd /path/to/your/projects
 git clone https://github.com/QwenLM/Qwen3-TTS.git
 cd Qwen3-TTS
 python3.12 -m venv .venv312
@@ -111,7 +114,7 @@ If GPU or `flash-attn` is not available, CPU inference is fine for this skill. I
 Run this from the Qwen project:
 
 ```bash
-cd /Users/yaochang/Documents/Codex/projects/Qwen3-TTS
+cd /path/to/your/projects/Qwen3-TTS
 . .venv312/bin/activate
 python - <<'PY'
 import torch
@@ -134,7 +137,7 @@ If that prints the speaker list, the local audio model is ready for this skill.
 Use the helper script to generate a working spec folder:
 
 ```bash
-python3 "/Users/yaochang/Documents/Codex/projects/Remotion Video Builder with QWEN Audio/scripts/scaffold_video_job.py" \
+python3 "/path/to/your/projects/remotion-video-builder-with-qwen-audio/scripts/scaffold_video_job.py" \
   --output /absolute/path/to/spec-folder \
   --language zh \
   --title "My Video Title" \
@@ -177,9 +180,6 @@ $remotion-video-builder make a bilingual developer video for GitHub, use Aiden f
 
 Users can override the voice and can assign multiple voices when the video has more than one role.
 
-## Author
+## License
 
-- Author: `JohnYao007`
-- Organization: `Vue Tech Pte. Ltd.`
-- Location: `Singapore`
-- License: `Apache-2.0`
+Licensed under `Apache-2.0`. See [LICENSE](./LICENSE).
