@@ -1,0 +1,6 @@
+interface:
+  display_name: "Remotion Video Builder"
+  short_description: "Build bilingual Remotion videos with Qwen TTS"
+  default_prompt: "Use $remotion-video-builder to turn my brief into a polished Remotion video with subtitles, Qwen TTS, and optional cover images."
+policy:
+  allow_implicit_invocation: true

@@ -1,0 +1,31 @@
+{
+  "provider": "qwen3-tts",
+  "model": "Qwen/Qwen3-TTS-12Hz-0.6B-CustomVoice",
+  "language": "zh",
+  "defaultVoice": "Serena",
+  "roles": [
+    {
+      "name": "narrator",
+      "voice": "Serena",
+      "persona": "冷静、清晰、专业，不夸张。"
+    }
+  ],
+  "scenes": [
+    {
+      "id": "01-hook",
+      "speaker": "narrator",
+      "text": "旁白文本放这里。",
+      "subtitle": "字幕文本放这里。",
+      "durationTargetSeconds": 6.5,
+      "file": "public/voiceover/ProjectName/01-hook.wav"
+    },
+    {
+      "id": "02-problem",
+      "speaker": "narrator",
+      "text": "下一段旁白文本。",
+      "subtitle": "下一段字幕文本。",
+      "durationTargetSeconds": 8.0,
+      "file": "public/voiceover/ProjectName/02-problem.wav"
+    }
+  ]
+}
